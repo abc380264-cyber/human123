@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUMAN CARWASH - Transform Your Life in 3 Months</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1A4D4D;
+            --secondary: #E8FF00;
+            --accent: #FF6B9D;
+            --dark: #0A2626;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section with Gradient Fade */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 80px 20px 180px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* REDUCED HEADLINE SIZE */
+        .hero-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            line-height: 1.2;
+            color: white;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-headline span {
+            color: var(--secondary);
+            display: block;
+            font-style: italic;
+            text-shadow: 0 0 40px rgba(232, 255, 0, 0.3);
+        }
+
+        .hero-subtext {
+            font-size: clamp(15px, 1.8vw, 20px);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease-out;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Gradient Fade Transition */
+        .hero-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to bottom, transparent 0%, var(--light) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Before/After Transformation Section */
+        .transformation-section {
+            background: var(--light);
+            padding: 80px 20px 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .transformation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* REDUCED SECTION TITLE SIZE */
+        .transformation-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 3.5vw, 38px);
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .transformation-title span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .before-after-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .transformation-card {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            background: white;
+        }
+
+        .transformation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 35px 100px rgba(0,0,0,0.2);
+        }
+
+        .transformation-card.before {
+            border: 4px solid #ff4757;
+        }
+
+        .transformation-card.after {
+            border: 4px solid #2ed573;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 3;
+        }
+
+        .before .card-label {
+            background: #ff4757;
+            color: white;
+        }
+
+        .after .card-label {
+            background: #2ed573;
+            color: white;
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            color: white;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* VS Badge */
+        .vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--dark);
+            box-shadow: 0 10px 40px rgba(232, 255, 0, 0.5);
+            z-index: 10;
+            border: 4px solid white;
+        }
+
+        /* Arrow Animation */
+        .transformation-arrow {
+            text-align: center;
+            margin: 50px 0;
+            font-size: 60px;
+            color: var(--accent);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px 100px;
+            background: linear-gradient(to bottom, var(--light) 0%, white 100%);
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--light) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* REDUCED CTA HEADLINE */
+        .cta-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 3.5vw, 38px);
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .cta-headline span {
+            color: var(--accent);
+            display: block;
+            font-size: 0.8em;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent) 0%, #FF1744 100%);
+            color: white;
+            border: none;
+            padding: 28px 80px;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.4);
+            transition: all 0.4s ease;
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.6);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 15px 50px rgba(255, 107, 157, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 20px 60px rgba(255, 107, 157, 0.6); }
+        }
+
+        .cta-subtext {
+            margin-top: 25px;
+            color: var(--gray);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Program Details Section */
+        .program-details {
+            padding: 100px 20px;
+            background: white;
+            position: relative;
+        }
+
+        .program-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to bottom, white 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* REDUCED SECTION TITLE */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            text-align: center;
+            margin-bottom: 70px;
+            color: var(--dark);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 50px 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+            border-color: rgba(26, 77, 77, 0.1);
+        }
+
+        .detail-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 25px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(26, 77, 77, 0.3);
+        }
+
+        .detail-card:hover .icon {
+            transform: rotate(360deg) scale(1.1);
+            background: linear-gradient(135deg, var(--accent) 0%, #FF1744 100%);
+        }
+
+        .detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .detail-text {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Pricing Box */
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            padding: 60px 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pricing-container::before {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        .pricing-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--secondary);
+            margin: 20px 0;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 0 30px rgba(232, 255, 0, 0.3);
+        }
+
+        .price-subtext {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+        }
+
+        .price-features {
+            text-align: left;
+            max-width: 500px;
+            margin: 40px auto;
+            color: white;
+            list-style: none;
+        }
+
+        .price-features li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .price-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+            background: rgba(232, 255, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .start-date {
+            background: rgba(232, 255, 0, 0.15);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--secondary);
+            border: 2px solid rgba(232, 255, 0, 0.3);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, white 0%, var(--light) 100%);
+            position: relative;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 60px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 20px;
+            border-left: 5px solid var(--accent);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 24px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .reviewer-info h4 {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .reviewer-info p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 100px 20px;
+            background: var(--light);
+            position: relative;
+        }
+
+        .faq::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--light) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            margin-top: 60px;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--dark);
+            transition: background 0.3s ease;
+            background: white;
+        }
+
+        .faq-question:hover {
+            background: rgba(26, 77, 77, 0.02);
+        }
+
+        .faq-toggle {
+            font-size: 28px;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            font-weight: 300;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(26, 77, 77, 0.1);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+            background: var(--accent);
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 30px;
+            background: rgba(26, 77, 77, 0.02);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px;
+        }
+
+        .faq-answer p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            background-size: 300% 100%;
+            animation: gradient 5s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.7);
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 38, 38, 0.95);
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 3% auto;
+            padding: 50px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+            animation: modalAppear 0.4s ease-out;
+            position: relative;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .close {
+            color: var(--gray);
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 36px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            color: var(--dark);
+            background: rgba(0,0,0,0.05);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-right: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 15px;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #F8F9FA;
+            box-shadow: 0 0 0 3px rgba(26, 77, 77, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(26, 77, 77, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px 150px;
+            }
+
+            .before-after-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .vs-badge {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                margin: 20px auto;
+            }
+
+            .card-image {
+                height: 400px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-headline {
+                font-size: 28px;
+            }
+
+            .modal-content {
+                padding: 35px 25px;
+                margin: 10% auto;
+            }
+
+            .pricing-container {
+                padding: 40px 25px;
+            }
+
+            .price {
+                font-size: 48px;
+            }
+
+            .cta-button {
+                padding: 22px 50px;
+                font-size: 20px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-headline">
+                Transform From Burned Out<br>
+                <span>To Blissed Out</span>
+            </h1>
+            <p class="hero-subtext">
+                In Just 3 Months: Master Your Mind, Heal Your Body, Reclaim Your Life
+            </p>
+        </div>
+        <div class="hero-fade"></div>
+    </section>
+
+    <!-- Before/After Transformation Section -->
+    <section class="transformation-section">
+        <div class="transformation-container">
+            <h2 class="transformation-title">
+                See The <span>Transformation</span> For Yourself
+            </h2>
+            
+            <div class="before-after-wrapper">
+                <div class="transformation-card before fade-in">
+                    <span class="card-label">Before</span>
+                    <!-- YOUR BEFORE IMAGE FROM GITHUB -->
+                    <img src="https://raw.githubusercontent.com/abc380264-cyber/image1/main/5e80757c-f45f-4b5b-9336-2cf76b48aafb.jpg" alt="Stressed and worried woman suffering from burnout" class="card-image">
+                    <div class="card-overlay">
+                        <h3 class="card-title">Overwhelmed & Exhausted</h3>
+                        <p class="card-description">Constant anxiety, sleepless nights, and feeling like you're running on empty. The weight of stress is visible in every moment.</p>
+                    </div>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <div class="transformation-card after fade-in">
+                    <span class="card-label">After</span>
+                    <!-- YOUR AFTER IMAGE FROM GITHUB -->
+                    <img src="https://raw.githubusercontent.com/abc380264-cyber/image2/main/14b0da8c-37e2-4c2d-98e2-605f902f83dd.jpg" alt="Happy relaxed woman after meditation wellness program" class="card-image">
+                    <div class="card-overlay">
+                        <h3 class="card-title">Free & Radiant</h3>
+                        <p class="card-description">Inner peace, restful sleep, and waking up with energy and joy. Living fully present and authentically happy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transformation-arrow">⬇</div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="cta-headline">
+            Ready For Your Transformation?
+            <span>Join 500+ others who have reclaimed their lives</span>
+        </h2>
+        <button class="cta-button" onclick="openModal()">START NOW</button>
+        <p class="cta-subtext">⏰ Only 5 spots available for January 2025 intake</p>
+    </section>
+
+    <!-- Program Details -->
+    <section class="program-details">
+        <div class="container">
+            <h2 class="section-title fade-in">What's Included in Your Journey</h2>
+            
+            <div class="details-grid">
+                <div class="detail-card fade-in">
+                    <div class="icon">🧘‍♀️</div>
+                    <h3 class="detail-title">12 Group Sessions</h3>
+                    <p class="detail-text">Weekly guided meditation and breathwork sessions with expert facilitators in intimate groups of 4-5 people</p>
+                </div>
+
+                <div class="detail-card fade-in">
+                    <div class="icon">🌬️</div>
+                    <h3 class="detail-title">Breath Mastery</h3>
+                    <p class="detail-text">Learn 15+ powerful breathing techniques to instantly calm anxiety and regulate your nervous system</p>
+                </div>
+
+                <div class="detail-card fade-in">
+                    <div class="icon">📚</div>
+                    <h3 class="detail-title">Daily Practices</h3>
+                    <p class="detail-text">Structured daily routines with guided audio sessions you can follow at your own pace</p>
+                </div>
+
+                <div class="detail-card fade-in">
+                    <div class="icon">💬</div>
+                    <h3 class="detail-title">Personal Coaching</h3>
+                    <p class="detail-text">Bi-weekly one-on-one check-ins to address your unique challenges and track progress</p>
+                </div>
+
+                <div class="detail-card fade-in">
+                    <div class="icon">🎯</div>
+                    <h3 class="detail-title">Recovery Tools</h3>
+                    <p class="detail-text">Science-backed techniques for healing burnout, improving sleep, and building resilience</p>
+                </div>
+
+                <div class="detail-card fade-in">
+                    <div class="icon">♾️</div>
+                    <h3 class="detail-title">Lifetime Access</h3>
+                    <p class="detail-text">Forever access to our complete resource library, meditation recordings, and community</p>
+                </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="pricing-container fade-in">
+                <div class="pricing-title">Investment in Your Transformation</div>
+                <div class="price">€795</div>
+                <p class="price-subtext">Complete 3-Month Program • Limited to 5 Spots</p>
+                
+                <ul class="price-features">
+                    <li>12 live weekly group sessions</li>
+                    <li>6 personal coaching sessions</li>
+                    <li>Daily guided practice library</li>
+                    <li>Breathwork & meditation training</li>
+                    <li>Private community access</li>
+                    <li>Lifetime resource library</li>
+                </ul>
+
+                <div class="start-date">🗓️ Starting January 2025</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title fade-in">What Our Students Say</h2>
+            
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "I was completely burned out from work. This program didn't just help me relax - it fundamentally changed how I handle stress. I sleep better, I'm more present with my family, and I actually feel like myself again."
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">S</div>
+                        <div class="reviewer-info">
+                            <h4>Sarah Mitchell</h4>
+                            <p>Marketing Director, Amsterdam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "The breathing techniques alone were worth it. I used to have panic attacks weekly. Now I have tools that actually work. The small group setting made me feel seen and supported in a way I've never experienced."
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">E</div>
+                        <div class="reviewer-info">
+                            <h4>Emma de Vries</h4>
+                            <p>Teacher, Rotterdam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "I've tried meditation apps and YouTube videos for years. This is different. Having real guidance, a structured program, and people going through it with you - that's what made it stick for me. Life-changing."
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">L</div>
+                        <div class="reviewer-info">
+                            <h4>Lucas van Berg</h4>
+                            <p>Software Engineer, Utrecht</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "After my burnout, I didn't think I'd ever feel normal again. The personalized attention and expert guidance helped me rebuild from the ground up. I'm not just recovered - I'm thriving."
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">N</div>
+                        <div class="reviewer-info">
+                            <h4>Nina Jansen</h4>
+                            <p>Nurse, Den Haag</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "The combination of ancient practices and modern science is brilliant. I learned why these techniques work, not just how to do them. That understanding made all the difference in my commitment."
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">D</div>
+                        <div class="reviewer-info">
+                            <h4>David Hendriks</h4>
+                            <p>Entrepreneur, Eindhoven</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "Best investment I've made in myself. The skills I learned don't just help with meditation - they've improved my relationships, my work performance, and my overall quality of life. Forever grateful."
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">S</div>
+                        <div class="reviewer-info">
+                            <h4>Sophie Bakker</h4>
+                            <p>Graphic Designer, Haarlem</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title fade-in">Frequently Asked Questions</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do I need any prior meditation experience?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Not at all! This program is designed for complete beginners as well as those with some experience. We start with foundational practices and gradually build from there. Our expert facilitators will meet you exactly where you are and guide you step-by-step.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What if I can't attend all the live sessions?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Every live session is recorded and available in your private library within 24 hours. While we encourage attending live for the group energy and real-time guidance, we understand life happens. You'll have lifetime access to all recordings and materials.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How much time do I need to commit daily?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend 15-20 minutes of daily practice, which is totally doable even with a busy schedule. The weekly group sessions are 90 minutes. The beauty of this program is that consistent short practices are more effective than occasional long ones. Quality over quantity!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is this program suitable for dealing with anxiety or depression?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While our program has helped many people manage anxiety and improve their mental health, it's designed as a wellness program, not a replacement for professional mental health treatment. We use trauma-informed, evidence-based practices that complement therapy beautifully. If you're currently in treatment, we recommend discussing this with your healthcare provider.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Why is the group limited to 4-5 people?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Small groups allow for personalized attention and deeper connections. You're not just another participant - you're seen, heard, and supported. This intimate setting enables our facilitators to tailor practices to your specific needs and creates a safe space for vulnerability and growth that larger groups simply can't provide.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What makes this different from meditation apps?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Apps are great for maintenance, but they can't give you personalized guidance, answer your questions in real-time, or provide accountability. Our program combines expert instruction, community support, personal coaching, and a structured curriculum designed specifically for burnout recovery. It's the difference between reading a book about swimming and having a coach in the pool with you.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Are payment plans available?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer flexible payment plans to make this transformative program accessible. You can split the payment into 3 monthly installments of €265. Contact us during enrollment to set this up. We believe financial constraints shouldn't prevent you from accessing the support you need.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What happens after the 3 months end?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You'll have lifetime access to all program materials, recordings, and resources. Plus, you'll be part of our alumni community where you can continue connecting with your cohort and other graduates. Many students also choose to continue with occasional drop-in sessions or advanced programs, but the core transformation and tools are yours forever.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>HUMAN CARWASH</h3>
+            <p>Breath Space for Body & Mind</p>
+            <p style="margin-top: 20px;">contact@humancarwash.com</p>
+            <p style="margin-top: 30px; font-size: 13px;">© 2025 Human Carwash. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title">Start Your Transformation</h2>
+            
+            <form action="https://formsubmit.co/abc380264@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="🌿 New HUMAN CARWASH Registration">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <!-- CHANGED FROM carwash123 TO human123 -->
+                <input type="hidden" name="_next" value="https://abc380264-cyber.github.io/human123/#success">
+                <input type="text" name="_honey" style="display:none">
+                
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="Name" required placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email"                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="Email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="Phone" required placeholder="+31 6 1234 5678">
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="Age" placeholder="Your age">
+                </div>
+                
+                <div class="form-group">
+                    <label for="situation">What brings you here? *</label>
+                    <textarea id="situation" name="Current_Situation" required placeholder="Share what you're experiencing..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expectations">What do you hope to achieve?</label>
+                    <textarea id="expectations" name="Expectations" placeholder="Your goals and expectations..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px; color: var(--gray); font-size: 14px;">
+                We'll contact you within 24 hours
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const wasActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!wasActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Success message handler
+        window.addEventListener('load', function() {
+            if (window.location.hash === '#success') {
+                alert('🌿 Thank you for your interest! We\'ll contact you within 24 hours to begin your transformation journey.');
+                history.replaceState(null, null, ' ');
+            }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
